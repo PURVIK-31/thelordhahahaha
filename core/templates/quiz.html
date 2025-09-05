@@ -1,0 +1,67 @@
+{% load static %}
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>{{ category.name }} Quiz</title>
+    <link rel="icon" href="{% static 'favicon.svg' %}" type="image/svg+xml">
+    <link rel="stylesheet" href="{% static 'css/styles.css' %}">
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&display=swap" rel="stylesheet">
+</head>
+<body>
+    <div class="page-wrapper">
+        <main class="container">
+        <div class="quiz-header">
+            <div class="quiz-title-section">
+                <h1>{{ category.name }} Quiz</h1>
+                <div class="quiz-progress">
+                    <div class="progress-bar">
+                        <div class="progress-fill" id="progress-fill"></div>
+                    </div>
+                    <span class="question-counter" id="question-counter">Question 1 of {{ questions|length }}</span>
+                </div>
+            </div>
+            <div class="quiz-info">
+                <span class="timer" id="timer">Time remaining: 20:00</span>
+            </div>
+        </div>
+
+        <form method="post" id="quiz-form">
+            {% csrf_token %}
+            <input type="hidden" name="attempt_id" value="{{ attempt_id }}">
+            
+            <ol class="questions-list">
+                {% for question in questions %}
+                <li class="question">
+                    <div class="question-header">
+                        <div class="difficulty-badge difficulty-{{ question.difficulty }}">
+                            {{ question.difficulty|capfirst }}
+                        </div>
+                        <div class="question-number">Question {{ forloop.counter }}</div>
+                    </div>
+                    <h3>{{ question.question }}</h3>
+                    <div class="options">
+                        {% for key, value in question.options.items %}
+                        <div class="option">
+                            <input type="radio" 
+                                   name="q_{{ question.original_id }}" 
+                                   id="q{{ question.original_id }}_{{ key }}"
+                                   value="{{ key }}">
+                            <label for="q{{ question.original_id }}_{{ key }}">{{ key }}. {{ value }}</label>
+                        </div>
+                        {% endfor %}
+                    </div>
+                </li>
+                {% endfor %}
+            </ol>
+
+            <div class="form-actions">
+                <button type="submit" class="btn btn-submit">Submit Quiz</button>
+            </div>
+        </form>
+        </main>
+    </div>
+    <script src="{% static 'js/quiz.js' %}"></script>
+</body>
+</html>

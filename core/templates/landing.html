@@ -1,0 +1,139 @@
+{% load static %}
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Quiz Master - Choose Your Challenge</title>
+    <link rel="icon" href="{% static 'favicon.svg' %}" type="image/svg+xml">
+    <link rel="stylesheet" href="{% static 'css/styles.css' %}">
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&display=swap" rel="stylesheet">
+</head>
+<body>
+    <div class="page-wrapper">
+        <header class="site-header">
+            <div class="hero-content">
+                <div class="hero-badge">
+                    <span class="badge-icon">🎯</span>
+                    <span class="badge-text">Test Your Knowledge</span>
+                </div>
+                <h1 class="hero-title">
+                    <span class="title-main">Quiz Master</span>
+                    <span class="title-sub">Challenge Yourself</span>
+                </h1>
+                <p class="hero-subtitle">Master your skills with interactive quizzes across multiple domains. Track your progress and identify areas for improvement.</p>
+                <div class="hero-stats">
+                    <div class="stat-item">
+                        <span class="stat-number">20+</span>
+                        <span class="stat-label">Questions per Quiz</span>
+                    </div>
+                    <div class="stat-item">
+                        <span class="stat-number">3</span>
+                        <span class="stat-label">Difficulty Levels</span>
+                    </div>
+                    <div class="stat-item">
+                        <span class="stat-number">∞</span>
+                        <span class="stat-label">Learning Opportunities</span>
+                    </div>
+                </div>
+            </div>
+            <div class="hero-visual">
+                <div class="floating-elements">
+                    <div class="floating-card card-1">💡</div>
+                    <div class="floating-card card-2">📚</div>
+                    <div class="floating-card card-3">🏆</div>
+                    <div class="floating-card card-4">⚡</div>
+                </div>
+            </div>
+        </header>
+
+        <main class="container">
+            <section class="categories-section">
+                <div class="section-header">
+                    <h2 class="section-title">Choose Your Challenge</h2>
+                    <p class="section-subtitle">Select a category and test your knowledge with our comprehensive quiz system</p>
+                </div>
+                
+                <div class="categories-grid">
+                    {% for category in categories %}
+                    <a href="{% url 'quiz' category.slug %}" class="category-card">
+                        <div class="card-background"></div>
+                        <div class="category-icon">
+                            {% if category.slug == 'it' %}
+                            <div class="icon-wrapper it-icon">🖥️</div>
+                            {% elif category.slug == 'computer-fundamentals' %}
+                            <div class="icon-wrapper cf-icon">💻</div>
+                            {% elif category.slug == 'maths' %}
+                            <div class="icon-wrapper math-icon">🔢</div>
+                            {% elif category.slug == 'computer-networking' %}
+                            <div class="icon-wrapper network-icon">🌐</div>
+                            {% elif category.slug == 'operating-systems' %}
+                            <div class="icon-wrapper os-icon">⚙️</div>
+                            {% else %}
+                            <div class="icon-wrapper default-icon">📖</div>
+                            {% endif %}
+                        </div>
+                        <div class="card-content">
+                            <h3 class="category-title">{{ category.name }}</h3>
+                            <p class="category-description">Challenge yourself with questions from all difficulty levels</p>
+                            <div class="category-features">
+                                <span class="feature-tag">Multiple Choice</span>
+                                <span class="feature-tag">Instant Feedback</span>
+                                <span class="feature-tag">Progress Tracking</span>
+                            </div>
+                        </div>
+                        <div class="card-footer">
+                            <span class="start-text">Start Quiz</span>
+                            <div class="arrow-container">
+                                <span class="arrow">→</span>
+                            </div>
+                        </div>
+                    </a>
+                    {% endfor %}
+                </div>
+            </section>
+
+            <section class="features-section">
+                <div class="section-header">
+                    <h2 class="section-title">Why Choose Quiz Master?</h2>
+                    <p class="section-subtitle">Experience the best in online learning and assessment</p>
+                </div>
+                <div class="features-grid">
+                    <div class="feature-card">
+                        <div class="feature-icon">📊</div>
+                        <h3>Detailed Analytics</h3>
+                        <p>Get comprehensive insights into your performance with topic-wise breakdowns and improvement suggestions.</p>
+                    </div>
+                    <div class="feature-card">
+                        <div class="feature-icon">⏱️</div>
+                        <h3>Time Management</h3>
+                        <p>Practice under time pressure with our built-in timer to simulate real exam conditions.</p>
+                    </div>
+                    <div class="feature-card">
+                        <div class="feature-icon">🎯</div>
+                        <h3>Adaptive Learning</h3>
+                        <p>Questions adapt to your skill level, providing the right challenge to maximize your learning.</p>
+                    </div>
+                </div>
+            </section>
+        </main>
+
+        <footer class="site-footer">
+            <div class="footer-content">
+                <div class="footer-brand">
+                    <h3>Quiz Master</h3>
+                    <p>Empowering learners through interactive assessments</p>
+                </div>
+                <div class="footer-links">
+                    <a href="#" class="footer-link">About</a>
+                    <a href="#" class="footer-link">Contact</a>
+                    <a href="#" class="footer-link">Privacy</a>
+                </div>
+            </div>
+            <div class="footer-bottom">
+                <p>© 2025 Quiz Master. Choose a category to begin your learning journey!</p>
+            </div>
+        </footer>
+    </div>
+</body>
+</html>
